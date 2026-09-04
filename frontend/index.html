@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTU Traffic Manager</title>
+<style>
+  :root {
+    --bg: #f5f5f5;
+    --surface: #ffffff;
+    --surface2: #f9f9f9;
+    --border: #e0e0e0;
+    --accent: #003d7a;
+    --accent-light: #0056b3;
+    --green: #2ecc71;
+    --yellow: #f39c12;
+    --red: #e74c3c;
+    --text: #333333;
+    --muted: #666666;
+    --light-text: #999999;
+    --font: 'Segoe UI', system-ui, sans-serif;
+    --header-bg: #003d7a;
+    --header-text: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; }
+
+  /* ── Header ── */
+  header {
+    background: var(--header-bg);
+    border-bottom: 3px solid var(--accent-light);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 1.4rem; font-weight: 700; color: var(--header-text); letter-spacing: -0.01em; }
+  header p { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+  .live-badge {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px; padding: 6px 14px; font-size: 0.75rem; color: var(--header-text);
+    font-weight: 600;
+  }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+  /* ── Layout ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 24px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  @media(max-width:768px) { .grid-3,.grid-2{grid-template-columns:1fr;} }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface); 
+    border: 1px solid var(--border);
+    border-radius: 8px; 
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .card h2 { 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.08em; 
+    color: var(--accent); 
+    margin-bottom: 12px; 
+    font-weight: 700;
+  }
+  .stat-value { 
+    font-size: 2.4rem; 
+    font-weight: 700; 
+    letter-spacing: -0.03em; 
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat-label { 
+    font-size: 0.8rem; 
+    color: var(--muted); 
+    margin-top: 4px; 
+  }
+
+  /* ── Status bar ── */
+  .status-bar {
+    border-radius: 8px; 
+    padding: 14px 20px;
+    display: flex; 
+    align-items: center; 
+    gap: 12px;
+    margin-bottom: 24px; 
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+  .status-bar.healthy { 
+    background: rgba(46,204,113,0.1); 
+    border: 1px solid rgba(46,204,113,0.3); 
+    color: var(--green); 
+  }
+  .status-bar.busy { 
+    background: rgba(243,156,18,0.1);  
+    border: 1px solid rgba(243,156,18,0.3);  
+    color: var(--yellow); 
+  }
+  .status-bar.overloaded { 
+    background: rgba(231,76,60,0.1); 
+    border: 1px solid rgba(231,76,60,0.3); 
+    color: var(--red); 
+  }
+  .status-bar.degraded { 
+    background: rgba(231,76,60,0.1); 
+    border: 1px solid rgba(231,76,60,0.3); 
+    color: var(--red); 
+  }
+
+  /* ── Queue bar ── */
+  .queue-track { 
+    background: var(--surface2); 
+    border-radius: 6px; 
+    height: 12px; 
+    overflow: hidden; 
+    margin: 10px 0;
+    border: 1px solid var(--border);
+  }
+  .queue-fill { 
+    height: 100%; 
+    border-radius: 6px; 
+    transition: width 0.5s ease, background 0.3s; 
+  }
+
+  /* ── Hit rate ring ── */
+  .ring-wrap { display: flex; align-items: center; gap: 16px; }
+  svg.ring { transform: rotate(-90deg); }
+  .ring-bg  { fill: none; stroke: var(--surface2); stroke-width: 8; }
+  .ring-arc { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+
+  /* ── Circuit breaker ── */
+  .cb-state {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .cb-closed   { 
+    background: rgba(46, 204, 113, 0.12); 
+    color: var(--green); 
+  }
+  .cb-open     { 
+    background: rgba(231, 76, 60, 0.12); 
+    color: var(--red); 
+  }
+  .cb-half-open{ 
+    background: rgba(243, 156, 18, 0.12);  
+    color: var(--yellow); 
+  }
+
+  /* ── Form ── */
+  .form-card { 
+    background: var(--surface); 
+    border: 1px solid var(--border); 
+    border-radius: 8px; 
+    padding: 24px; 
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .form-card h2 { 
+    font-size: 1rem; 
+    font-weight: 700; 
+    margin-bottom: 16px;
+    color: var(--accent);
+  }
+  .input-row { display: flex; gap: 10px; }
+  input[type=text] {
+    flex: 1; 
+    background: var(--surface2); 
+    border: 1px solid var(--border);
+    border-radius: 6px; 
+    padding: 12px 14px; 
+    color: var(--text);
+    font-size: 0.95rem; 
+    outline: none; 
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input[type=text]:focus { 
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 61, 122, 0.1);
+  }
+  button {
+    background: var(--accent); 
+    color: #fff; 
+    border: none; 
+    border-radius: 6px;
+    padding: 10px 22px; 
+    font-size: 0.9rem; 
+    font-weight: 600; 
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 61, 122, 0.2);
+  }
+  button:hover { 
+    background: var(--accent-light);
+    box-shadow: 0 4px 8px rgba(0, 61, 122, 0.3);
+  }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .result-box {
+    margin-top: 16px; 
+    background: var(--surface2); 
+    border-radius: 6px;
+    padding: 14px; 
+    font-size: 0.85rem; 
+    line-height: 1.6; 
+    display: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .result-box.show { display: block; }
+  .tag { 
+    display: inline-block; 
+    padding: 4px 10px; 
+    border-radius: 4px; 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+  }
+  .tag-q { 
+    background: rgba(0, 86, 179, 0.12); 
+    color: var(--accent); 
+  }
+  .tag-ok { 
+    background: rgba(46, 204, 113, 0.12); 
+    color: var(--green); 
+  }
+  .tag-err { 
+    background: rgba(231, 76, 60, 0.12); 
+    color: var(--red); 
+  }
+
+  .toast-container {
+    position: fixed; right: 20px; bottom: 20px; z-index: 50;
+    display: flex; flex-direction: column; gap: 10px;
+    pointer-events: none;
+  }
+  .toast {
+    min-width: 260px; max-width: 340px; padding: 14px 18px; border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); color: #fff; font-size: 0.9rem;
+    pointer-events: auto; opacity: 0; transform: translateY(12px);
+    animation: toast-in 0.25s forwards;
+    font-weight: 500;
+  }
+  .toast-success { background: #2ecc71; }
+  .toast-error   { background: #e74c3c; }
+  .toast-info    { background: var(--accent); }
+  @keyframes toast-in { to { opacity: 1; transform: translateY(0); } }
+
+  .import-status { 
+    margin-top: 10px; 
+    font-size: 0.9rem; 
+    color: var(--text); 
+  }
+  .import-status span { 
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .example-json { 
+    margin-top: 16px; 
+    border: 1px solid var(--border); 
+    border-radius: 8px; 
+    background: var(--surface2); 
+    padding: 14px; 
+    font-size: 0.82rem; 
+    line-height: 1.5; 
+    overflow:auto;
+    color: var(--text);
+  }
+  .example-json code { 
+    color: var(--text); 
+    font-family: 'Courier New', monospace;
+  }
+  .report-card { 
+    background: var(--surface2); 
+    border: 1px solid var(--border); 
+    border-radius: 8px; 
+    padding: 18px;
+  }
+  .report-card h3 { 
+    margin-bottom: 10px; 
+    font-size: 1rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .report-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2,minmax(0,1fr)); 
+    gap: 12px; 
+    margin-top: 12px; 
+  }
+  .report-grid .field { 
+    background: var(--surface); 
+    border-radius: 6px; 
+    padding: 12px;
+    border: 1px solid var(--border);
+  }
+  .report-grid .field strong { 
+    display: block; 
+    margin-bottom: 4px; 
+    color: var(--accent); 
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .download-button { 
+    margin-top: 14px; 
+    background: transparent; 
+    border: 2px solid var(--accent); 
+    color: var(--accent); 
+    width: 100%; 
+    padding: 10px 14px; 
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .download-button:hover { 
+    background: rgba(0, 61, 122, 0.08);
+  }
+
+  /* ── Log ── */
+  .log-card { 
+    background: var(--surface); 
+    border: 1px solid var(--border); 
+    border-radius: 8px; 
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .log-card h2 { 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.08em; 
+    color: var(--accent); 
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  #log { 
+    height: 150px; 
+    overflow-y: auto; 
+    font-size: 0.78rem; 
+    font-family: 'Courier New', monospace; 
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px;
+  }
+  #log .log-line { 
+    padding: 2px 0; 
+    border-bottom: 1px solid var(--border); 
+  }
+  #log .log-line span { 
+    color: var(--accent); 
+    font-weight: 600;
+  }
+
+  /* Divider label */
+  .section-label { 
+    font-size: 0.7rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.1em; 
+    color: var(--accent); 
+    margin-bottom: 12px; 
+    margin-top: 8px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+
+<header>
+  <div>
+    <h1>🚦 GTU Traffic Manager</h1>
+    <p>Rate limiter · Cache · Queue · Circuit breaker</p>
+  </div>
+  <div class="live-badge"><div class="pulse"></div> Live</div>
+</header>
+
+<main>
+
+  <!-- System status -->
+  <div id="statusBar" class="status-bar healthy">
+    <span id="statusIcon">✅</span>
+    <span id="statusMsg">Fetching system status...</span>
+  </div>
+
+  <!-- Top stat cards -->
+  <div class="grid-3">
+    <div class="card">
+      <h2>Queue Size</h2>
+      <div class="stat-value" id="queueSize">—</div>
+      <div class="stat-label">requests waiting</div>
+      <div class="queue-track">
+        <div class="queue-fill" id="queueBar" style="width:0%;background:var(--green)"></div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--muted)"><span id="queuePct">0</span>% capacity</div>
+    </div>
+    <div class="card">
+      <h2>Cache Hit Rate</h2>
+      <div class="ring-wrap">
+        <svg class="ring" width="64" height="64" viewBox="0 0 64 64">
+          <circle class="ring-bg" cx="32" cy="32" r="26"/>
+          <circle class="ring-arc" id="hitArc" cx="32" cy="32" r="26"
+            stroke-dasharray="163.4" stroke-dashoffset="163.4"/>
+        </svg>
+        <div>
+          <div class="stat-value" id="hitRate">—</div>
+          <div class="stat-label">cache hits</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Processed</h2>
+      <div class="stat-value" id="totalProcessed">—</div>
+      <div class="stat-label">results fetched total</div>
+      <div style="margin-top:8px;font-size:0.8rem;color:var(--red)">
+        <span id="totalFailed">—</span> failed
+      </div>
+    </div>
+  </div>
+
+  <!-- Mid section -->
+  <div class="grid-2">
+    <div class="card">
+      <h2>Rate Limiter (Token Bucket)</h2>
+      <table style="width:100%;font-size:0.82rem;border-collapse:collapse;">
+        <tr><td style="color:var(--muted);padding:4px 0">IPs tracked</td><td id="ipsTracked" style="text-align:right;font-weight:600">—</td></tr>
+        <tr><td style="color:var(--muted);padding:4px 0">Requests allowed</td><td id="rlAllowed" style="text-align:right;color:var(--green);font-weight:600">—</td></tr>
+        <tr><td style="color:var(--muted);padding:4px 0">Requests blocked</td><td id="rlBlocked" style="text-align:right;color:var(--red);font-weight:600">—</td></tr>
+        <tr><td style="color:var(--muted);padding:4px 0">Block rate</td><td id="rlBlockRate" style="text-align:right;font-weight:600">—</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Circuit Breaker</h2>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <span>State:</span>
+        <span class="cb-state cb-closed" id="cbState">—</span>
+      </div>
+      <table style="width:100%;font-size:0.82rem;border-collapse:collapse;">
+        <tr><td style="color:var(--muted);padding:4px 0">Consecutive failures</td><td id="cbFailures" style="text-align:right;font-weight:600">—</td></tr>
+        <tr><td style="color:var(--muted);padding:4px 0">Threshold</td><td id="cbThreshold" style="text-align:right;font-weight:600">—</td></tr>
+        <tr><td style="color:var(--muted);padding:4px 0">Cooldown</td><td id="cbCooldown" style="text-align:right;font-weight:600">— s</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Test form -->
+  <div class="form-card">
+    <h2>🧪 Submit an Enrollment Number</h2>
+    <div class="input-row">
+      <input type="text" id="enrollInput" placeholder="e.g. 244510307001" maxlength="14">
+      <button id="submitBtn" onclick="submitEnrollment()">Fetch Result</button>
+    </div>
+    <div class="result-box" id="resultBox"></div>
+  </div>
+
+  <!-- Activity log -->
+  <div class="log-card">
+    <h2>Activity Log</h2>
+    <div id="log"></div>
+  </div>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+<script>
+const BASE = "";  // same origin
+let pollTimer = null;
+
+// ── Stats polling ──────────────────────────────────────────────────────────────
+
+async function fetchStats() {
+  try {
+    const [stats, health] = await Promise.all([
+      fetch(`${BASE}/api/stats/`).then(r => r.json()),
+      fetch(`${BASE}/api/health/`).then(r => r.json()),
+    ]);
+    updateDashboard(stats, health);
+  } catch(e) {
+    console.error("Stats fetch failed", e);
+  }
+}
+
+function updateDashboard(s, health) {
+  // Status bar
+  const bar = document.getElementById("statusBar");
+  bar.className = `status-bar ${health.status}`;
+  const icons = {healthy:"✅", busy:"⚡", overloaded:"🔴", degraded:"🛑"};
+  document.getElementById("statusIcon").textContent = icons[health.status] || "⚠️";
+  document.getElementById("statusMsg").textContent = health.message;
+
+  // Queue
+  const qs = s.queue.queue_size;
+  const maxQ = s.queue.max_queue_size;
+  const pct = Math.round((qs / maxQ) * 100);
+  document.getElementById("queueSize").textContent = qs;
+  document.getElementById("queuePct").textContent = pct;
+  const bar2 = document.getElementById("queueBar");
+  bar2.style.width = pct + "%";
+  bar2.style.background = pct > 80 ? "var(--red)" : pct > 50 ? "var(--yellow)" : "var(--green)";
+
+  // Cache
+  const hr = s.cache.hit_rate_percent;
+  document.getElementById("hitRate").textContent = hr + "%";
+  const circ = 163.4;
+  document.getElementById("hitArc").setAttribute("stroke-dashoffset", circ - (circ * hr / 100));
+
+  // Processed
+  document.getElementById("totalProcessed").textContent = s.queue.total_processed;
+  document.getElementById("totalFailed").textContent = s.queue.total_failed;
+
+  // Rate limiter
+  document.getElementById("ipsTracked").textContent = s.rate_limiter.total_ips_tracked;
+  document.getElementById("rlAllowed").textContent = s.rate_limiter.total_allowed;
+  document.getElementById("rlBlocked").textContent = s.rate_limiter.total_blocked;
+  document.getElementById("rlBlockRate").textContent = s.rate_limiter.block_rate_percent + "%";
+
+  // Circuit breaker
+  const cb = s.circuit_breaker;
+  const cbEl = document.getElementById("cbState");
+  cbEl.textContent = cb.state;
+  cbEl.className = `cb-state cb-${cb.state.replace("-","_").replace(" ","_")}`;
+  document.getElementById("cbFailures").textContent = cb.consecutive_failures;
+  document.getElementById("cbThreshold").textContent = cb.threshold;
+  document.getElementById("cbCooldown").textContent = cb.cooldown_seconds + " s";
+}
+
+setInterval(fetchStats, 2000);
+fetchStats();
+
+
+// ── Enrollment submission ──────────────────────────────────────────────────────
+
+async function submitEnrollment() {
+  const enrollment = document.getElementById("enrollInput").value.trim();
+  if (!enrollment) return;
+
+  const box = document.getElementById("resultBox");
+  box.className = "result-box show";
+  box.innerHTML = `⏳ Looking up <strong>${enrollment}</strong>...`;
+  log(`→ Looking up ${enrollment}`);
+
+  try {
+    const resp = await fetch(`${BASE}/api/result/`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({enrollment}),
+    });
+    const data = await resp.json();
+
+    if (resp.status === 404) {
+      box.innerHTML = `<span class="tag tag-err">NOT FOUND</span> ${data.detail || 'Enrollment not found.'}`;
+      log(`✗ Not found: ${enrollment}`);
+      return;
+    }
+
+    if (resp.status === 429) {
+      const errorMsg = data.detail?.error || data.error || "Too many requests";
+      const retryAfter = data.detail?.retry_after_seconds || 60;
+      box.innerHTML = `<span class="tag tag-err">RATE LIMITED</span> ${errorMsg} — retry in ${retryAfter}s`;
+      log(`✗ Rate limited: ${enrollment}`);
+      return;
+    }
+
+    if (data.status === "cached" || data.status === "json_dataset") {
+      box.innerHTML = `<span class="tag tag-ok">SERVER JSON</span> Result loaded from server dataset.<br><br>${formatResult(data.result)}`;
+      log(`⚡ Server JSON hit: ${enrollment}`);
+      return;
+    }
+
+    if (data.status === "queued") {
+      const reqId = data.request_id;
+      log(`🔢 Queued as ${reqId} at position #${data.queue_position}`);
+      box.innerHTML = `<span class="tag tag-q">QUEUED</span> Request <strong>${reqId}</strong> — position <strong>#${data.queue_position}</strong><br>Estimated wait: ~${data.estimated_wait_seconds}s`;
+      pollTimer = setInterval(() => pollStatus(reqId, enrollment), 1500);
+      return;
+    }
+
+    box.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+  } catch(e) {
+    box.innerHTML = `<span class="tag tag-err">ERROR</span> ${e.message}`;
+    log(`✗ Error: ${e.message}`);
+  }
+}
+
+async function pollStatus(reqId, enrollment) {
+  try {
+    const resp = await fetch(`${BASE}/api/result/status/${reqId}`);
+    if (!resp.ok) {
+      throw new Error(`Server returned status ${resp.status}`);
+    }
+    const data = await resp.json();
+    const box = document.getElementById("resultBox");
+
+    if (data.status === "completed") {
+      clearInterval(pollTimer);
+      box.innerHTML = `<span class="tag tag-ok">QUEUE COMPLETED</span> Result loaded from queue.<br><br>${formatResult(data.result)}`;
+      log(`⚡ Server queue hit: ${enrollment}`);
+      return;
+    }
+
+    if (data.status === "failed") {
+      clearInterval(pollTimer);
+      box.innerHTML = `<span class="tag tag-err">FAILED</span> ${data.error || 'Request processing failed.'}`;
+      log(`✗ Queue failed: ${enrollment}`);
+      return;
+    }
+
+    // Still queued or processing
+    const statusText = data.status === "processing" ? "PROCESSING" : "QUEUED";
+    const statusTagClass = data.status === "processing" ? "tag-ok" : "tag-q";
+    
+    box.innerHTML = `<span class="tag ${statusTagClass}">${statusText}</span> Request <strong>${reqId}</strong> — position <strong>#${data.queue_position ?? '0'}</strong><br>Estimated wait: ~${data.estimated_wait_seconds ?? '0'}s`;
+  } catch (e) {
+    clearInterval(pollTimer);
+    const box = document.getElementById("resultBox");
+    box.innerHTML = `<span class="tag tag-err">POLL ERROR</span> ${e.message}`;
+    log(`✗ Poll error: ${e.message}`);
+  }
+}
+
+function formatResult(result) {
+  if (!result) return "";
+  const d = result.data;
+  if (!d) return `<pre>${JSON.stringify(result, null, 2)}</pre>`;
+
+  const source = result.source === "mock"
+    ? `<span class="tag tag-q">MOCK DATA</span>`
+    : `<span class="tag tag-ok">LIVE</span>`;
+
+  const status = computePassFail(d);
+  const statusTag = status === "PASS"
+    ? `<span class="tag tag-ok">PASS</span>`
+    : status === "FAIL"
+      ? `<span class="tag tag-err">FAIL</span>`
+      : `<span class="tag tag-q">${status}</span>`;
+
+  const summary = buildSummary(d);
+  const subjects = Array.isArray(d.Subjects) ? d.Subjects : [];
+  const totalMarks = subjects.reduce((sum, item) => sum + (Number(item.marks) || 0), 0);
+  const highestMarks = subjects.reduce((max, item) => Math.max(max, Number(item.marks) || 0), 0);
+
+  let html = `<div class="report-card">`;
+  html += `<h3>${source} Student Result</h3>`;
+  html += `<div class="report-grid">`;
+  for (const field of summary) {
+    html += `<div class="field"><strong>${field.label}</strong>${field.value}</div>`;
+  }
+  html += `</div>`;
+  html += `<div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">`;
+  html += `<span class="tag tag-q">${statusTag}</span>`;
+  html += `<span class="tag tag-ok">Total Marks: ${totalMarks}</span>`;
+  html += `<span class="tag tag-ok">Top Marks: ${highestMarks}</span>`;
+  html += `</div>`;
+
+  if (subjects.length) {
+    html += `<div style="margin-top:18px;">`;
+    html += `<table style="border-collapse:collapse;width:100%;font-size:0.82rem;">`;
+    html += `<thead><tr style="color:var(--muted)"><th style="text-align:left;padding:8px 6px">Code</th><th style="text-align:left">Subject</th><th style="text-align:center">Marks</th><th style="text-align:center">Grade</th></tr></thead>`;
+    html += `<tbody>`;
+    for (const s of subjects) {
+      const highlight = s.marks >= 90 ? 'background: rgba(34,197,94,0.08);' : '';
+      html += `<tr style="${highlight}"><td style="padding:8px 6px">${s.code}</td><td>${s.name}</td><td style="text-align:center">${s.marks}</td><td style="text-align:center;font-weight:700">${s.grade}</td></tr>`;
+    }
+    html += `</tbody></table>`;
+    html += `</div>`;
+  }
+
+  html += `<button class="download-button" onclick="downloadResult()">Download PDF</button>`;
+  html += `</div>`;
+
+  window.currentResult = result;
+  return html;
+}
+
+function computePassFail(data) {
+  if (typeof data.Result === 'string' && data.Result.trim()) {
+    const result = data.Result.trim().toUpperCase();
+    if (result.includes('PASS') || result.includes('CLEAR')) return 'PASS';
+    if (result.includes('FAIL')) return 'FAIL';
+  }
+  const subjects = Array.isArray(data.Subjects) ? data.Subjects : [];
+  if (subjects.length === 0) return 'UNKNOWN';
+  const failed = subjects.some((item) => Number(item.marks) < 40);
+  return failed ? 'FAIL' : 'PASS';
+}
+
+function buildSummary(data) {
+  const fields = [
+    { label: 'Name', value: data['Student Name'] || data.name || '—' },
+    { label: 'Enrollment', value: data['Enrollment No'] || data.enrollment || '—' },
+    { label: 'Semester', value: data.Semester || data.semester || '—' },
+    { label: 'Branch', value: data.Branch || data.branch || '—' },
+    { label: 'Institute', value: data.Institute || data.institute || '' },
+    { label: 'SGPA', value: data.SGPA || data.spi || '—' },
+  ];
+  return fields;
+}
+
+async function downloadResult() {
+  const result = window.currentResult;
+  if (!result) return showToast('No result available to download.', 'error');
+
+  const jsPDFConstructor = await ensureJsPDF();
+  if (!jsPDFConstructor) {
+    return showToast('PDF generator failed to load. Please refresh the page.', 'error');
+  }
+
+  try {
+    const doc = new jsPDFConstructor();
+    const d = result.data || {};
+    const lines = [];
+
+    lines.push('GTU Student Result');
+    lines.push('');
+    lines.push(`Name: ${d['Student Name'] || d.name || '—'}`);
+    lines.push(`Enrollment: ${d['Enrollment No'] || result.enrollment || d.enrollment || '—'}`);
+    lines.push(`Semester: ${d.Semester || d.semester || '—'}`);
+    lines.push(`Branch: ${d.Branch || d.branch || '—'}`);
+    lines.push(`Institute: ${d.Institute || d.institute || '—'}`);
+    lines.push(`SGPA: ${d.SGPA || d.spi || '—'}`);
+    lines.push(`Result: ${d.Result || '—'}`);
+    lines.push('');
+    lines.push('Subjects:');
+
+    const subjects = Array.isArray(d.Subjects) ? d.Subjects : [];
+    if (subjects.length === 0) {
+      lines.push('  No subject details available.');
+    } else {
+      lines.push('  Code | Subject | Marks | Grade');
+      lines.push('  --------------------------------');
+      subjects.forEach((item) => {
+        const code = item.code || '';
+        const name = item.name || '';
+        const marks = item.marks ?? '';
+        const grade = item.grade || '';
+        lines.push(`  ${code} | ${name} | ${marks} | ${grade}`);
+      });
+    }
+
+    let y = 20;
+    doc.setFontSize(14);
+    doc.text('GTU Student Result', 14, y);
+    doc.setFontSize(11);
+    lines.slice(1).forEach((line) => {
+      y += 8;
+      if (y > 280) {
+        doc.addPage();
+        y = 20;
+      }
+      doc.text(line, 14, y);
+    });
+
+    const filename = `result-${(result.enrollment || result.data?.['Enrollment No'] || 'record').replace(/\s+/g, '_')}.pdf`;
+    doc.save(filename);
+    showToast('PDF downloaded successfully.', 'success');
+  } catch (e) {
+    console.error(e);
+    showToast('Failed to generate PDF: ' + e.message, 'error');
+  }
+}
+
+async function ensureJsPDF() {
+  const globalCandidate = window.jspdf?.jsPDF || window.jspdf?.default?.jsPDF || window.jspdf?.default || window.jspdf || window.jsPDF;
+  if (globalCandidate) return globalCandidate;
+
+  const src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  if (document.querySelector(`script[src="${src}"]`)) {
+    return await waitForJsPDF();
+  }
+
+  const script = document.createElement('script');
+  script.src = src;
+  script.crossOrigin = 'anonymous';
+  document.head.appendChild(script);
+  return await waitForJsPDF();
+}
+
+function waitForJsPDF() {
+  return new Promise((resolve) => {
+    const check = () => {
+      const candidate = window.jspdf?.jsPDF || window.jspdf?.default?.jsPDF || window.jspdf?.default || window.jspdf || window.jsPDF;
+      if (candidate) return resolve(candidate);
+      setTimeout(check, 100);
+    };
+    check();
+  });
+}
+
+// ── Log ────────────────────────────────────────────────────────────────────────
+
+function log(msg) {
+  const now = new Date().toLocaleTimeString();
+  const el = document.getElementById("log");
+  el.innerHTML = `<div class="log-line"><span>[${now}]</span> ${msg}</div>` + el.innerHTML;
+}
+
+log("Dashboard loaded. Polling stats every 2s.");
+
+// ── Import student data helper ─────────────────────────────────────────────────
+function showToast(message, variant = 'success') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${variant}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(12px)';
+    setTimeout(() => toast.remove(), 300);
+  }, 3200);
+}
+</script>
+</body>
+</html>

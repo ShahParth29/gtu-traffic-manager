@@ -1,0 +1,2003 @@
+{
+  "university": "GTU",
+  "branch": "Computer Engineering",
+  "semester": 4,
+  "exam": "Summer 2026",
+  "resultDeclaredOn": "2026-06-16",
+  "subjects": [
+    "Cloud Computing",
+    "Object Oriented Programming - Java",
+    "Entrepreneurship & Start-up",
+    "Introduction to Machine Learning",
+    "Software Engineering"
+  ],
+  "students": [
+    {
+      "enrollmentNo": "244510307001",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 91,
+        "oopJava": 90,
+        "entrepreneurshipStartup": 84,
+        "introductionMachineLearning": 56,
+        "softwareEngineering": 47
+      },
+      "spi": 7.36,
+      "result": "PASS",
+      "name": "BORANA AKSHAY MUKESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307002",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 51,
+        "oopJava": 73,
+        "entrepreneurshipStartup": 65,
+        "introductionMachineLearning": 74,
+        "softwareEngineering": 85
+      },
+      "spi": 6.96,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307003",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 69,
+        "oopJava": 83,
+        "entrepreneurshipStartup": 72,
+        "introductionMachineLearning": 91,
+        "softwareEngineering": 62
+      },
+      "spi": 7.54,
+      "result": "PASS",
+      "name": "BADGUJAR LOKESH PRAKASH",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307004",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 78,
+        "oopJava": 60,
+        "entrepreneurshipStartup": 45,
+        "introductionMachineLearning": 81,
+        "softwareEngineering": 68
+      },
+      "spi": 6.64,
+      "result": "PASS",
+      "name": "BADHEKA MAHARSH PANKITKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307005",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 84,
+        "oopJava": 51,
+        "entrepreneurshipStartup": 84,
+        "introductionMachineLearning": 62,
+        "softwareEngineering": 93
+      },
+      "spi": 7.48,
+      "result": "PASS",
+      "name": "BAJANIYA PREM VALJIBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307006",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 54,
+        "oopJava": 79,
+        "entrepreneurshipStartup": 28,
+        "introductionMachineLearning": 79,
+        "softwareEngineering": 78
+      },
+      "spi": 6.36,
+      "result": "FAIL",
+      "name": "CHAUHAN DHRUV MAYURBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307007",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 86,
+        "oopJava": 55,
+        "entrepreneurshipStartup": 50,
+        "introductionMachineLearning": 59,
+        "softwareEngineering": 52
+      },
+      "spi": 6.04,
+      "result": "PASS",
+      "name": "CHOUDHARY REKHA SANVALARAM",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307008",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 74,
+        "oopJava": 47,
+        "entrepreneurshipStartup": 63,
+        "introductionMachineLearning": 50,
+        "softwareEngineering": 66
+      },
+      "spi": 6.0,
+      "result": "PASS",
+      "name": "CHUDASMA SWETA DINESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307009",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 65,
+        "oopJava": 61,
+        "entrepreneurshipStartup": 85,
+        "introductionMachineLearning": 88,
+        "softwareEngineering": 88
+      },
+      "spi": 7.74,
+      "result": "PASS",
+      "name": "DABHI JANHAVI HARISHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307010",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 50,
+        "oopJava": 61,
+        "entrepreneurshipStartup": 65,
+        "introductionMachineLearning": 94,
+        "softwareEngineering": 81
+      },
+      "spi": 7.02,
+      "result": "PASS",
+      "name": "DABHOLKAR ANSH TULSINATH",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307011",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 63,
+        "oopJava": 68,
+        "entrepreneurshipStartup": 46,
+        "introductionMachineLearning": 95,
+        "softwareEngineering": 57
+      },
+      "spi": 6.58,
+      "result": "PASS",
+      "name": "DABKAR RAJ PRADEEPKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307012",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 84,
+        "oopJava": 68,
+        "entrepreneurshipStartup": 62,
+        "introductionMachineLearning": 63,
+        "softwareEngineering": 69
+      },
+      "spi": 6.92,
+      "result": "PASS",
+      "name": "DANGI PANTH GHANSHYAMBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307013",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 71,
+        "oopJava": 54,
+        "entrepreneurshipStartup": 84,
+        "introductionMachineLearning": 84,
+        "softwareEngineering": 78
+      },
+      "spi": 7.42,
+      "result": "PASS",
+      "name": "DARJI PARTH MANISHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307014",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 39,
+        "oopJava": 68,
+        "entrepreneurshipStartup": 41,
+        "introductionMachineLearning": 82,
+        "softwareEngineering": 26
+      },
+      "spi": 5.12,
+      "result": "FAIL",
+      "name": "DAVDA JENISH AJITKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307015",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 89,
+        "oopJava": 55,
+        "entrepreneurshipStartup": 55,
+        "introductionMachineLearning": 51,
+        "softwareEngineering": 46
+      },
+      "spi": 5.92,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307016",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 27,
+        "oopJava": 22,
+        "entrepreneurshipStartup": 54,
+        "introductionMachineLearning": 46,
+        "softwareEngineering": 76
+      },
+      "spi": 4.5,
+      "result": "FAIL",
+      "name": "DESAI MALAV ISHWARBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307017",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 27,
+        "oopJava": 73,
+        "entrepreneurshipStartup": 58,
+        "introductionMachineLearning": 70,
+        "softwareEngineering": 78
+      },
+      "spi": 6.12,
+      "result": "FAIL",
+      "name": "DESAI NAGJIBHAI BHATHIBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307018",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 46,
+        "oopJava": 52,
+        "entrepreneurshipStartup": 56,
+        "introductionMachineLearning": 91,
+        "softwareEngineering": 69
+      },
+      "spi": 6.28,
+      "result": "PASS",
+      "name": "VYAS DEVEN",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307019",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 79,
+        "oopJava": 94,
+        "entrepreneurshipStartup": 66,
+        "introductionMachineLearning": 76,
+        "softwareEngineering": 56
+      },
+      "spi": 7.42,
+      "result": "PASS",
+      "name": "PAREKH DHRUMIL",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307020",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 88,
+        "oopJava": 90,
+        "entrepreneurshipStartup": 62,
+        "introductionMachineLearning": 87,
+        "softwareEngineering": 87
+      },
+      "spi": 8.28,
+      "result": "PASS",
+      "name": "DODIYA DEEP JITENDRABHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307021",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 47,
+        "oopJava": 23,
+        "entrepreneurshipStartup": 70,
+        "introductionMachineLearning": 80,
+        "softwareEngineering": 42
+      },
+      "spi": 5.24,
+      "result": "FAIL",
+      "name": "DODIYAR DHRUMIL DEVU",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307022",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 79,
+        "oopJava": 76,
+        "entrepreneurshipStartup": 63,
+        "introductionMachineLearning": 54,
+        "softwareEngineering": 92
+      },
+      "spi": 7.28,
+      "result": "PASS",
+      "name": "GADHAVI PUSHPARAJ NANBHA",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307023",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 82,
+        "oopJava": 88,
+        "entrepreneurshipStartup": 51,
+        "introductionMachineLearning": 67,
+        "softwareEngineering": 84
+      },
+      "spi": 7.44,
+      "result": "PASS",
+      "name": "GAJJAR PRANSHU GAURANGBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307024",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 82,
+        "oopJava": 95,
+        "entrepreneurshipStartup": 89,
+        "introductionMachineLearning": 71,
+        "softwareEngineering": 59
+      },
+      "spi": 7.92,
+      "result": "PASS",
+      "name": "GAJJAR VEDANT SUNILBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307025",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 67,
+        "oopJava": 68,
+        "entrepreneurshipStartup": 65,
+        "introductionMachineLearning": 77,
+        "softwareEngineering": 90
+      },
+      "spi": 7.34,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307026",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 81,
+        "oopJava": 48,
+        "entrepreneurshipStartup": 67,
+        "introductionMachineLearning": 53,
+        "softwareEngineering": 83
+      },
+      "spi": 6.64,
+      "result": "PASS",
+      "name": "GOHIL TEJASH VINODBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307027",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 63,
+        "oopJava": 89,
+        "entrepreneurshipStartup": 93,
+        "introductionMachineLearning": 78,
+        "softwareEngineering": 73
+      },
+      "spi": 7.92,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307028",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 69,
+        "oopJava": 77,
+        "entrepreneurshipStartup": 62,
+        "introductionMachineLearning": 95,
+        "softwareEngineering": 95
+      },
+      "spi": 7.96,
+      "result": "PASS",
+      "name": "PATEL HETA MEHULBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307029",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 50,
+        "oopJava": 86,
+        "entrepreneurshipStartup": 54,
+        "introductionMachineLearning": 69,
+        "softwareEngineering": 89
+      },
+      "spi": 6.96,
+      "result": "PASS",
+      "name": "JADEJA INDRAJITSINH",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307030",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 60,
+        "oopJava": 77,
+        "entrepreneurshipStartup": 45,
+        "introductionMachineLearning": 73,
+        "softwareEngineering": 49
+      },
+      "spi": 6.08,
+      "result": "PASS",
+      "name": "JADHAV HARSH NAYANBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307031",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 56,
+        "oopJava": 68,
+        "entrepreneurshipStartup": 66,
+        "introductionMachineLearning": 73,
+        "softwareEngineering": 75
+      },
+      "spi": 6.76,
+      "result": "PASS",
+      "name": "JANI RAJ HARSHAD",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307032",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 90,
+        "oopJava": 62,
+        "entrepreneurshipStartup": 64,
+        "introductionMachineLearning": 87,
+        "softwareEngineering": 77
+      },
+      "spi": 7.6,
+      "result": "PASS",
+      "name": "JANI RUDRA HARSHAD",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307033",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 89,
+        "oopJava": 85,
+        "entrepreneurshipStartup": 83,
+        "introductionMachineLearning": 88,
+        "softwareEngineering": 68
+      },
+      "spi": 8.26,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307034",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 52,
+        "oopJava": 81,
+        "entrepreneurshipStartup": 62,
+        "introductionMachineLearning": 61,
+        "softwareEngineering": 54
+      },
+      "spi": 6.2,
+      "result": "PASS",
+      "name": "JOSHI DHRUV SANJAY",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307035",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 62,
+        "oopJava": 91,
+        "entrepreneurshipStartup": 61,
+        "introductionMachineLearning": 64,
+        "softwareEngineering": 50
+      },
+      "spi": 6.56,
+      "result": "PASS",
+      "name": "KADAM TANMAY SANTOSHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307036",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 85,
+        "oopJava": 45,
+        "entrepreneurshipStartup": 71,
+        "introductionMachineLearning": 70,
+        "softwareEngineering": 54
+      },
+      "spi": 6.5,
+      "result": "PASS",
+      "name": "KALAL JHANVI KANHAIYALAL",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307037",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 77,
+        "oopJava": 78,
+        "entrepreneurshipStartup": 83,
+        "introductionMachineLearning": 73,
+        "softwareEngineering": 85
+      },
+      "spi": 7.92,
+      "result": "PASS",
+      "name": "KANERIYA PRIT AMARISHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307038",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 75,
+        "oopJava": 83,
+        "entrepreneurshipStartup": 46,
+        "introductionMachineLearning": 76,
+        "softwareEngineering": 90
+      },
+      "spi": 7.4,
+      "result": "PASS",
+      "name": "KANSARA DARSHIL PANKAJ",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307039",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 85,
+        "oopJava": 68,
+        "entrepreneurshipStartup": 93,
+        "introductionMachineLearning": 95,
+        "softwareEngineering": 48
+      },
+      "spi": 7.78,
+      "result": "PASS",
+      "name": "KAPADI SAYUSH MANSHUKHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307040",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 91,
+        "oopJava": 78,
+        "entrepreneurshipStartup": 94,
+        "introductionMachineLearning": 70,
+        "softwareEngineering": 55
+      },
+      "spi": 7.76,
+      "result": "PASS",
+      "name": "KAPOPARA MEET HITESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307041",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 65,
+        "oopJava": 61,
+        "entrepreneurshipStartup": 57,
+        "introductionMachineLearning": 82,
+        "softwareEngineering": 89
+      },
+      "spi": 7.08,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307042",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 77,
+        "oopJava": 78,
+        "entrepreneurshipStartup": 94,
+        "introductionMachineLearning": 72,
+        "softwareEngineering": 66
+      },
+      "spi": 7.74,
+      "result": "PASS",
+      "name": "KUMAVAT AAYUSH SHANKARLAL",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307043",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 84,
+        "oopJava": 24,
+        "entrepreneurshipStartup": 32,
+        "introductionMachineLearning": 81,
+        "softwareEngineering": 21
+      },
+      "spi": 4.84,
+      "result": "FAIL",
+      "name": "PATEL KUSH SANDEEP",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307044",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 86,
+        "oopJava": 74,
+        "entrepreneurshipStartup": 87,
+        "introductionMachineLearning": 91,
+        "softwareEngineering": 79
+      },
+      "spi": 8.34,
+      "result": "PASS",
+      "name": "LEUVA ABHAYKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307045",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 94,
+        "oopJava": 88,
+        "entrepreneurshipStartup": 63,
+        "introductionMachineLearning": 69,
+        "softwareEngineering": 65
+      },
+      "spi": 7.58,
+      "result": "PASS",
+      "name": "LIMBACHIYA HETKUMAR KETANKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307046",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 86,
+        "oopJava": 50,
+        "entrepreneurshipStartup": 53,
+        "introductionMachineLearning": 92,
+        "softwareEngineering": 61
+      },
+      "spi": 6.84,
+      "result": "PASS",
+      "name": "MAKWANA KAVYA KISHORBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307047",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 94,
+        "oopJava": 90,
+        "entrepreneurshipStartup": 56,
+        "introductionMachineLearning": 91,
+        "softwareEngineering": 65
+      },
+      "spi": 7.92,
+      "result": "PASS",
+      "name": "MAKWANA RUDRARAJSINH HIRENDRASINH",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307048",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 76,
+        "oopJava": 68,
+        "entrepreneurshipStartup": 62,
+        "introductionMachineLearning": 87,
+        "softwareEngineering": 75
+      },
+      "spi": 7.36,
+      "result": "PASS",
+      "name": "PATEL MALVI MAYUR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307049",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 80,
+        "oopJava": 53,
+        "entrepreneurshipStartup": 67,
+        "introductionMachineLearning": 71,
+        "softwareEngineering": 65
+      },
+      "spi": 6.72,
+      "result": "PASS",
+      "name": "MISTRY KARAN PRADIPBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307050",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 77,
+        "oopJava": 64,
+        "entrepreneurshipStartup": 50,
+        "introductionMachineLearning": 48,
+        "softwareEngineering": 64
+      },
+      "spi": 6.06,
+      "result": "PASS",
+      "name": "NAYAK PRINCE GAUTAMBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307051",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 21,
+        "oopJava": 21,
+        "entrepreneurshipStartup": 68,
+        "introductionMachineLearning": 40,
+        "softwareEngineering": 22
+      },
+      "spi": 3.44,
+      "result": "FAIL",
+      "name": "PANCHAL KRISHIV KALPESHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307052",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 71,
+        "oopJava": 93,
+        "entrepreneurshipStartup": 93,
+        "introductionMachineLearning": 74,
+        "softwareEngineering": 75
+      },
+      "spi": 8.12,
+      "result": "PASS",
+      "name": "PAREKH JYOTIN HARDIKBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307053",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 55,
+        "oopJava": 83,
+        "entrepreneurshipStartup": 46,
+        "introductionMachineLearning": 48,
+        "softwareEngineering": 70
+      },
+      "spi": 6.04,
+      "result": "PASS",
+      "name": "PARIKH JAINEE NIMISHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307054",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 48,
+        "oopJava": 52,
+        "entrepreneurshipStartup": 76,
+        "introductionMachineLearning": 68,
+        "softwareEngineering": 51
+      },
+      "spi": 5.9,
+      "result": "PASS",
+      "name": "PATEL KATHAN JIGNESH",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307055",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 53,
+        "oopJava": 78,
+        "entrepreneurshipStartup": 72,
+        "introductionMachineLearning": 68,
+        "softwareEngineering": 74
+      },
+      "spi": 6.9,
+      "result": "PASS",
+      "name": "PATEL AAYUSHI HITESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307056",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 92,
+        "oopJava": 83,
+        "entrepreneurshipStartup": 66,
+        "introductionMachineLearning": 67,
+        "softwareEngineering": 69
+      },
+      "spi": 7.54,
+      "result": "PASS",
+      "name": "PATEL ANSH DHAVALKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307057",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 81,
+        "oopJava": 92,
+        "entrepreneurshipStartup": 66,
+        "introductionMachineLearning": 47,
+        "softwareEngineering": 45
+      },
+      "spi": 6.62,
+      "result": "PASS",
+      "name": "PATEL ARCHI SANDIPKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307058",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 61,
+        "oopJava": 61,
+        "entrepreneurshipStartup": 71,
+        "introductionMachineLearning": 46,
+        "softwareEngineering": 79
+      },
+      "spi": 6.36,
+      "result": "PASS",
+      "name": "PATEL ARCHITA URVISHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307059",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 93,
+        "oopJava": 90,
+        "entrepreneurshipStartup": 51,
+        "introductionMachineLearning": 48,
+        "softwareEngineering": 68
+      },
+      "spi": 7.0,
+      "result": "PASS",
+      "name": "PATEL CHINTANKUMAR KAMLESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307060",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 78,
+        "oopJava": 61,
+        "entrepreneurshipStartup": 39,
+        "introductionMachineLearning": 41,
+        "softwareEngineering": 31
+      },
+      "spi": 5.0,
+      "result": "FAIL",
+      "name": "PATEL DEVAJ VIRALBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307061",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 52,
+        "oopJava": 85,
+        "entrepreneurshipStartup": 63,
+        "introductionMachineLearning": 71,
+        "softwareEngineering": 51
+      },
+      "spi": 6.44,
+      "result": "PASS",
+      "name": "PATEL DEVKUMAR SHAILESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307062",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 55,
+        "oopJava": 94,
+        "entrepreneurshipStartup": 84,
+        "introductionMachineLearning": 88,
+        "softwareEngineering": 73
+      },
+      "spi": 7.88,
+      "result": "PASS",
+      "name": "PATEL DHARM ROHITKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307063",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 81,
+        "oopJava": 29,
+        "entrepreneurshipStartup": 72,
+        "introductionMachineLearning": 62,
+        "softwareEngineering": 18
+      },
+      "spi": 5.24,
+      "result": "FAIL",
+      "name": "PATEL DHYANI GAURANG",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307064",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 85,
+        "oopJava": 77,
+        "entrepreneurshipStartup": 69,
+        "introductionMachineLearning": 61,
+        "softwareEngineering": 45
+      },
+      "spi": 6.74,
+      "result": "PASS",
+      "name": "PATEL DISHA KIRITKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307065",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 48,
+        "oopJava": 95,
+        "entrepreneurshipStartup": 61,
+        "introductionMachineLearning": 57,
+        "softwareEngineering": 86
+      },
+      "spi": 6.94,
+      "result": "PASS",
+      "name": "PATEL DIYA JAYESHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307066",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 75,
+        "oopJava": 90,
+        "entrepreneurshipStartup": 81,
+        "introductionMachineLearning": 92,
+        "softwareEngineering": 47
+      },
+      "spi": 7.7,
+      "result": "PASS",
+      "name": "PATEL HARSHIL JAYESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307067",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 93,
+        "oopJava": 77,
+        "entrepreneurshipStartup": 46,
+        "introductionMachineLearning": 64,
+        "softwareEngineering": 69
+      },
+      "spi": 6.98,
+      "result": "PASS",
+      "name": "PATEL HET MINESHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307068",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 94,
+        "oopJava": 65,
+        "entrepreneurshipStartup": 85,
+        "introductionMachineLearning": 94,
+        "softwareEngineering": 58
+      },
+      "spi": 7.92,
+      "result": "PASS",
+      "name": "PATEL HETA MAHENDRA",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307069",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 21,
+        "oopJava": 84,
+        "entrepreneurshipStartup": 74,
+        "introductionMachineLearning": 26,
+        "softwareEngineering": 42
+      },
+      "spi": 4.94,
+      "result": "FAIL",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307070",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 50,
+        "oopJava": 88,
+        "entrepreneurshipStartup": 76,
+        "introductionMachineLearning": 51,
+        "softwareEngineering": 64
+      },
+      "spi": 6.58,
+      "result": "PASS",
+      "name": "PATEL JAY HARSHADBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307071",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 61,
+        "oopJava": 64,
+        "entrepreneurshipStartup": 57,
+        "introductionMachineLearning": 48,
+        "softwareEngineering": 81
+      },
+      "spi": 6.22,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307072",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 48,
+        "oopJava": 54,
+        "entrepreneurshipStartup": 64,
+        "introductionMachineLearning": 88,
+        "softwareEngineering": 91
+      },
+      "spi": 6.9,
+      "result": "PASS",
+      "name": "PATEL JENIL MAULIK",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307073",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 58,
+        "oopJava": 83,
+        "entrepreneurshipStartup": 46,
+        "introductionMachineLearning": 78,
+        "softwareEngineering": 50
+      },
+      "spi": 6.3,
+      "result": "PASS",
+      "name": "PATEL KRISH ALKESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307074",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 79,
+        "oopJava": 75,
+        "entrepreneurshipStartup": 66,
+        "introductionMachineLearning": 68,
+        "softwareEngineering": 56
+      },
+      "spi": 6.88,
+      "result": "PASS",
+      "name": "PATEL MADHAV SHAILESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307075",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 78,
+        "oopJava": 81,
+        "entrepreneurshipStartup": 53,
+        "introductionMachineLearning": 50,
+        "softwareEngineering": 45
+      },
+      "spi": 6.14,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307076",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 20,
+        "oopJava": 79,
+        "entrepreneurshipStartup": 74,
+        "introductionMachineLearning": 84,
+        "softwareEngineering": 75
+      },
+      "spi": 6.64,
+      "result": "FAIL",
+      "name": "PATEL MANAN ALAPKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307077",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 52,
+        "oopJava": 71,
+        "entrepreneurshipStartup": 65,
+        "introductionMachineLearning": 46,
+        "softwareEngineering": 54
+      },
+      "spi": 5.76,
+      "result": "PASS",
+      "name": "PATEL MANN MAYUR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307078",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 53,
+        "oopJava": 63,
+        "entrepreneurshipStartup": 47,
+        "introductionMachineLearning": 60,
+        "softwareEngineering": 69
+      },
+      "spi": 5.84,
+      "result": "PASS",
+      "name": "PATEL MISHREE BHAVIKKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307079",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 67,
+        "oopJava": 90,
+        "entrepreneurshipStartup": 78,
+        "introductionMachineLearning": 91,
+        "softwareEngineering": 47
+      },
+      "spi": 7.46,
+      "result": "PASS",
+      "name": "PATEL NEER SANDIP",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307080",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 85,
+        "oopJava": 72,
+        "entrepreneurshipStartup": 73,
+        "introductionMachineLearning": 75,
+        "softwareEngineering": 59
+      },
+      "spi": 7.28,
+      "result": "PASS",
+      "name": "PATEL PARV DIPAK",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307081",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 22,
+        "oopJava": 23,
+        "entrepreneurshipStartup": 54,
+        "introductionMachineLearning": 47,
+        "softwareEngineering": 50
+      },
+      "spi": 3.92,
+      "result": "FAIL",
+      "name": "PATEL PRINCE NITINKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307082",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 57,
+        "oopJava": 94,
+        "entrepreneurshipStartup": 90,
+        "introductionMachineLearning": 51,
+        "softwareEngineering": 86
+      },
+      "spi": 7.56,
+      "result": "PASS",
+      "name": "PATEL RADHE PANKAJBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307083",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 57,
+        "oopJava": 87,
+        "entrepreneurshipStartup": 82,
+        "introductionMachineLearning": 58,
+        "softwareEngineering": 56
+      },
+      "spi": 6.8,
+      "result": "PASS",
+      "name": "PATEL RIDDHI TRISHUL",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307084",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 94,
+        "oopJava": 65,
+        "entrepreneurshipStartup": 75,
+        "introductionMachineLearning": 95,
+        "softwareEngineering": 48
+      },
+      "spi": 7.54,
+      "result": "PASS",
+      "name": "PATEL SARVANG STAVANBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307085",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 29,
+        "oopJava": 83,
+        "entrepreneurshipStartup": 50,
+        "introductionMachineLearning": 18,
+        "softwareEngineering": 50
+      },
+      "spi": 4.6,
+      "result": "FAIL",
+      "name": "PATEL SHEETAL BALDEVBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307086",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 94,
+        "oopJava": 49,
+        "entrepreneurshipStartup": 58,
+        "introductionMachineLearning": 68,
+        "softwareEngineering": 89
+      },
+      "spi": 7.16,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307087",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 74,
+        "oopJava": 91,
+        "entrepreneurshipStartup": 95,
+        "introductionMachineLearning": 64,
+        "softwareEngineering": 76
+      },
+      "spi": 8.0,
+      "result": "PASS",
+      "name": "PATEL TANHA BHIKHABHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307088",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 55,
+        "oopJava": 80,
+        "entrepreneurshipStartup": 83,
+        "introductionMachineLearning": 80,
+        "softwareEngineering": 95
+      },
+      "spi": 7.86,
+      "result": "PASS",
+      "name": "PATEL TRUPAL ALPESHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307089",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 76,
+        "oopJava": 91,
+        "entrepreneurshipStartup": 91,
+        "introductionMachineLearning": 55,
+        "softwareEngineering": 51
+      },
+      "spi": 7.28,
+      "result": "PASS",
+      "name": "PATEL VISHWA DILIPBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307090",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 79,
+        "oopJava": 63,
+        "entrepreneurshipStartup": 69,
+        "introductionMachineLearning": 69,
+        "softwareEngineering": 95
+      },
+      "spi": 7.5,
+      "result": "PASS",
+      "name": "PATEL VRAJ JATINKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307091",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 56,
+        "oopJava": 91,
+        "entrepreneurshipStartup": 92,
+        "introductionMachineLearning": 73,
+        "softwareEngineering": 81
+      },
+      "spi": 7.86,
+      "result": "PASS",
+      "name": "PATEL VRUNDABEN FEVILBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307092",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 85,
+        "oopJava": 47,
+        "entrepreneurshipStartup": 95,
+        "introductionMachineLearning": 68,
+        "softwareEngineering": 51
+      },
+      "spi": 6.92,
+      "result": "PASS",
+      "name": "PRAJAPATI KRISH RAJESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307093",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 54,
+        "oopJava": 69,
+        "entrepreneurshipStartup": 79,
+        "introductionMachineLearning": 72,
+        "softwareEngineering": 86
+      },
+      "spi": 7.2,
+      "result": "PASS",
+      "name": "PRAJAPATI PURVANG KIRANKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307094",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 47,
+        "oopJava": 92,
+        "entrepreneurshipStartup": 79,
+        "introductionMachineLearning": 75,
+        "softwareEngineering": 70
+      },
+      "spi": 7.26,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307095",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 57,
+        "oopJava": 82,
+        "entrepreneurshipStartup": 84,
+        "introductionMachineLearning": 79,
+        "softwareEngineering": 55
+      },
+      "spi": 7.14,
+      "result": "PASS",
+      "name": "PUROHIT SUHANA DHARMENDRA",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307096",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 84,
+        "oopJava": 47,
+        "entrepreneurshipStartup": 45,
+        "introductionMachineLearning": 79,
+        "softwareEngineering": 85
+      },
+      "spi": 6.8,
+      "result": "PASS",
+      "name": "RAJPUT MEHUL SATISHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307097",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 46,
+        "oopJava": 84,
+        "entrepreneurshipStartup": 65,
+        "introductionMachineLearning": 91,
+        "softwareEngineering": 90
+      },
+      "spi": 7.52,
+      "result": "PASS",
+      "name": "RAJVEER SINGH BHATIA",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307098",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 89,
+        "oopJava": 77,
+        "entrepreneurshipStartup": 79,
+        "introductionMachineLearning": 91,
+        "softwareEngineering": 77
+      },
+      "spi": 8.26,
+      "result": "PASS",
+      "name": "RANK PRATIK GHANSHYAMBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307099",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 71,
+        "oopJava": 78,
+        "entrepreneurshipStartup": 74,
+        "introductionMachineLearning": 79,
+        "softwareEngineering": 48
+      },
+      "spi": 7.0,
+      "result": "PASS",
+      "name": "RAO ADITYASINH DHIRAJ",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307100",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 48,
+        "oopJava": 61,
+        "entrepreneurshipStartup": 46,
+        "introductionMachineLearning": 67,
+        "softwareEngineering": 57
+      },
+      "spi": 5.58,
+      "result": "PASS",
+      "name": "RAVAL SHLOK PRAGNESHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307101",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 46,
+        "oopJava": 54,
+        "entrepreneurshipStartup": 92,
+        "introductionMachineLearning": 51,
+        "softwareEngineering": 49
+      },
+      "spi": 5.84,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307102",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 57,
+        "oopJava": 24,
+        "entrepreneurshipStartup": 85,
+        "introductionMachineLearning": 38,
+        "softwareEngineering": 42
+      },
+      "spi": 4.92,
+      "result": "FAIL",
+      "name": "SAHANI SUDHANSHU VIJAYKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307103",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 92,
+        "oopJava": 47,
+        "entrepreneurshipStartup": 76,
+        "introductionMachineLearning": 63,
+        "softwareEngineering": 69
+      },
+      "spi": 6.94,
+      "result": "PASS",
+      "name": "SATHAWARA DISHA MAUNESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307104",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 51,
+        "oopJava": 94,
+        "entrepreneurshipStartup": 79,
+        "introductionMachineLearning": 62,
+        "softwareEngineering": 60
+      },
+      "spi": 6.92,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307105",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 87,
+        "oopJava": 88,
+        "entrepreneurshipStartup": 91,
+        "introductionMachineLearning": 75,
+        "softwareEngineering": 50
+      },
+      "spi": 7.82,
+      "result": "PASS",
+      "name": "SHAH AAYUSHI JATINKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307106",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 79,
+        "oopJava": 90,
+        "entrepreneurshipStartup": 83,
+        "introductionMachineLearning": 59,
+        "softwareEngineering": 65
+      },
+      "spi": 7.52,
+      "result": "PASS",
+      "name": "SHAH DIYA CHIRAGBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307107",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 74,
+        "oopJava": 70,
+        "entrepreneurshipStartup": 90,
+        "introductionMachineLearning": 79,
+        "softwareEngineering": 86
+      },
+      "spi": 7.98,
+      "result": "PASS",
+      "name": "SHAH FORAM TEJALBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307108",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 46,
+        "oopJava": 54,
+        "entrepreneurshipStartup": 94,
+        "introductionMachineLearning": 67,
+        "softwareEngineering": 67
+      },
+      "spi": 6.56,
+      "result": "PASS",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307109",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 66,
+        "oopJava": 68,
+        "entrepreneurshipStartup": 64,
+        "introductionMachineLearning": 81,
+        "softwareEngineering": 61
+      },
+      "spi": 6.8,
+      "result": "PASS",
+      "name": "SHAH PARTH TRUPESHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307110",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 72,
+        "oopJava": 52,
+        "entrepreneurshipStartup": 77,
+        "introductionMachineLearning": 49,
+        "softwareEngineering": 68
+      },
+      "spi": 6.36,
+      "result": "PASS",
+      "name": "SHAH VEDANT MANISHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307111",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 50,
+        "oopJava": 61,
+        "entrepreneurshipStartup": 46,
+        "introductionMachineLearning": 61,
+        "softwareEngineering": 51
+      },
+      "spi": 5.38,
+      "result": "PASS",
+      "name": "SHRIVASTAV RADHIKA DINESHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307112",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 57,
+        "oopJava": 46,
+        "entrepreneurshipStartup": 46,
+        "introductionMachineLearning": 93,
+        "softwareEngineering": 72
+      },
+      "spi": 6.28,
+      "result": "PASS",
+      "name": "SHAH SHUBH HEMIL",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307113",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 73,
+        "oopJava": 87,
+        "entrepreneurshipStartup": 92,
+        "introductionMachineLearning": 62,
+        "softwareEngineering": 71
+      },
+      "spi": 7.7,
+      "result": "PASS",
+      "name": "SHUKLA YUVRAJ VARUNKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307114",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 55,
+        "oopJava": 56,
+        "entrepreneurshipStartup": 67,
+        "introductionMachineLearning": 58,
+        "softwareEngineering": 69
+      },
+      "spi": 6.1,
+      "result": "PASS",
+      "name": "THAKAR SMIT MANISHKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307115",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 58,
+        "oopJava": 72,
+        "entrepreneurshipStartup": 76,
+        "introductionMachineLearning": 73,
+        "softwareEngineering": 79
+      },
+      "spi": 7.16,
+      "result": "PASS",
+      "name": "SOMPURA AADITYA PIYUSH",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307116",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 91,
+        "oopJava": 66,
+        "entrepreneurshipStartup": 59,
+        "introductionMachineLearning": 45,
+        "softwareEngineering": 88
+      },
+      "spi": 6.98,
+      "result": "PASS",
+      "name": "SONI KASHYAP VINODKUMAR",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307117",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 88,
+        "oopJava": 58,
+        "entrepreneurshipStartup": 67,
+        "introductionMachineLearning": 74,
+        "softwareEngineering": 92
+      },
+      "spi": 7.58,
+      "result": "PASS",
+      "name": "SONI URJA AMITBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307118",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 81,
+        "oopJava": 66,
+        "entrepreneurshipStartup": 93,
+        "introductionMachineLearning": 46,
+        "softwareEngineering": 86
+      },
+      "spi": 7.44,
+      "result": "PASS",
+      "name": "RAVAL STAWAN JIGNESH",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307119",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 75,
+        "oopJava": 67,
+        "entrepreneurshipStartup": 87,
+        "introductionMachineLearning": 87,
+        "softwareEngineering": 58
+      },
+      "spi": 7.48,
+      "result": "PASS",
+      "name": "TALAVIYA JENISH KISHORBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307120",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 90,
+        "oopJava": 45,
+        "entrepreneurshipStartup": 69,
+        "introductionMachineLearning": 81,
+        "softwareEngineering": 60
+      },
+      "spi": 6.9,
+      "result": "PASS",
+      "name": "TANK KUSH AMIT",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307121",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 94,
+        "oopJava": 79,
+        "entrepreneurshipStartup": 83,
+        "introductionMachineLearning": 95,
+        "softwareEngineering": 58
+      },
+      "spi": 8.18,
+      "result": "PASS",
+      "name": "THAKUR BHAVESH AVINASH",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307122",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 93,
+        "oopJava": 86,
+        "entrepreneurshipStartup": 62,
+        "introductionMachineLearning": 69,
+        "softwareEngineering": 65
+      },
+      "spi": 7.5,
+      "result": "PASS",
+      "name": "THAKUR KHUSHI HARERAM",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307123",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 69,
+        "oopJava": 64,
+        "entrepreneurshipStartup": 69,
+        "introductionMachineLearning": 92,
+        "softwareEngineering": 64
+      },
+      "spi": 7.16,
+      "result": "PASS",
+      "name": "TRIVEDI POOJA DHARMESHBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307124",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 77,
+        "oopJava": 49,
+        "entrepreneurshipStartup": 63,
+        "introductionMachineLearning": 66,
+        "softwareEngineering": 94
+      },
+      "spi": 6.98,
+      "result": "PASS",
+      "name": "RAJANI UDIT RAVIBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    },
+    {
+      "enrollmentNo": "244510307125",
+      "semester": 4,
+      "subjects": {
+        "cloudComputing": 45,
+        "oopJava": 81,
+        "entrepreneurshipStartup": 92,
+        "introductionMachineLearning": 83,
+        "softwareEngineering": 62
+      },
+      "spi": 7.26,
+      "result": "PASS",
+      "name": "PRAJAPATI URVI AMITBHAI",
+      "institute": "SAL Institute of Diploma Studies",
+      "branch": "Computer Engineering"
+    }
+  ],
+  "institute": "SAL Institute of Diploma Studies"
+}
