@@ -16,20 +16,23 @@ class TTLCache:
         self.hits = 0
         self.misses = 0
 
-    def get(self, key: str) -> Optional[Any]:
+    def get(self, key: str, count_stats: bool = True) -> Optional[Any]:
         """Retrieve a cached value. Returns None if missing or expired."""
         entry = self._store.get(key)
         if not entry:
-            self.misses += 1
+            if count_stats:
+                self.misses += 1
             return None
 
         if time.time() > entry["expires_at"]:
             # Entry has expired — evict it
             del self._store[key]
-            self.misses += 1
+            if count_stats:
+                self.misses += 1
             return None
 
-        self.hits += 1
+        if count_stats:
+            self.hits += 1
         return entry["value"]
 
     def set(self, key: str, value: Any) -> None:

@@ -181,8 +181,8 @@ class QueueManager:
                 continue
 
             try:
-                # Check cache in case it got cached while in the queue
-                cached = result_cache.get(req.enrollment)
+                # Check cache in case it got cached while in the queue (without double-counting misses)
+                cached = result_cache.get(req.enrollment, count_stats=False)
                 if cached:
                     req.mark_completed(cached)
                 else:

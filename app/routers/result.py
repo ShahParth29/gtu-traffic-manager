@@ -124,7 +124,7 @@ async def check_cache(enrollment: str):
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
 
-    cached_result = result_cache.get(normalized)
+    cached_result = result_cache.get(normalized, count_stats=False)
     if cached_result is None:
         return {
             "enrollment": normalized,

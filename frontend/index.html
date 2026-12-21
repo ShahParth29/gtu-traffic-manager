@@ -469,10 +469,13 @@
 <script>
 const BASE = "";  // same origin
 let pollTimer = null;
+let isFetchingStats = false;
 
 // ── Stats polling ──────────────────────────────────────────────────────────────
 
 async function fetchStats() {
+  if (isFetchingStats || document.hidden) return;
+  isFetchingStats = true;
   try {
     const [stats, health] = await Promise.all([
       fetch(`${BASE}/api/stats/`).then(r => r.json()),
@@ -481,6 +484,8 @@ async function fetchStats() {
     updateDashboard(stats, health);
   } catch(e) {
     console.error("Stats fetch failed", e);
+  } finally {
+    isFetchingStats = false;
   }
 }
 
@@ -596,7 +601,8 @@ async function submitEnrollment() {
       const reqId = data.request_id;
       log(`🔢 Queued as ${reqId} at position #${data.queue_position}`);
       box.innerHTML = `<span class="tag tag-q">QUEUED</span> Request <strong>${reqId}</strong> — position <strong>#${data.queue_position}</strong><br>Estimated wait: ~${data.estimated_wait_seconds}s`;
-      pollTimer = setInterval(() => pollStatus(reqId, enrollment), 1500);
+      pollTimer = setInterval(() => pollStatus(reqId, enrollment), 250);
+      pollStatus(reqId, enrollment);
       return;
     }
 
