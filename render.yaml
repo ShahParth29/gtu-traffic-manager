@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: gtu-traffic-manager
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health/
+    envVars:
+      - key: APP_NAME
+        value: GTU Traffic Manager
+      - key: DEBUG
+        value: "true"
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: "5"
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: CACHE_TTL_SECONDS
+        value: "600"
+      - key: MAX_QUEUE_SIZE
+        value: "1000"
+      - key: MAX_CONCURRENT_FETCHES
+        value: "50"
+      - key: CIRCUIT_BREAKER_THRESHOLD
+        value: "5"
+      - key: CIRCUIT_BREAKER_COOLDOWN
+        value: "60"
