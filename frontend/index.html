@@ -50,7 +50,23 @@
   main { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 24px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-  @media(max-width:768px) { .grid-3,.grid-2{grid-template-columns:1fr;} }
+  @media(max-width:768px) {
+    .grid-3,.grid-2{grid-template-columns:1fr;}
+    header { padding: 16px 18px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .input-row { flex-direction: column; }
+    .input-row button { width: 100%; }
+    .report-grid { grid-template-columns: 1fr; }
+  }
+  .demo-chips {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin-top: 10px; font-size: 0.78rem; color: var(--muted);
+  }
+  .chip-btn {
+    background: var(--surface2); color: var(--accent); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 14px; font-size: 0.76rem; font-weight: 600;
+    box-shadow: none; cursor: pointer;
+  }
+  .chip-btn:hover { background: rgba(0, 61, 122, 0.08); box-shadow: none; }
 
   /* ── Cards ── */
   .card {
@@ -451,8 +467,15 @@
   <div class="form-card">
     <h2>🧪 Submit an Enrollment Number</h2>
     <div class="input-row">
-      <input type="text" id="enrollInput" placeholder="e.g. 244510307001" maxlength="14">
+      <input type="text" id="enrollInput" placeholder="e.g. 244510307001" maxlength="14" inputmode="numeric">
       <button id="submitBtn" onclick="submitEnrollment()">Fetch Result</button>
+    </div>
+    <div class="demo-chips">
+      <span>Quick test:</span>
+      <button type="button" class="chip-btn" onclick="quickFill('244510307001')">244510307001</button>
+      <button type="button" class="chip-btn" onclick="quickFill('244510307002')">244510307002</button>
+      <button type="button" class="chip-btn" onclick="quickFill('244510307109')">244510307109</button>
+      <button type="button" class="chip-btn" onclick="quickFill('999999999999')">999999999999 (Simulate 500)</button>
     </div>
     <div class="result-box" id="resultBox"></div>
   </div>
@@ -701,7 +724,7 @@ function formatResult(result) {
   html += `</div>`;
 
   if (subjects.length) {
-    html += `<div style="margin-top:18px;">`;
+    html += `<div style="margin-top:18px;overflow-x:auto;">`;
     html += `<table style="border-collapse:collapse;width:100%;font-size:0.82rem;">`;
     html += `<thead><tr style="color:var(--muted)"><th style="text-align:left;padding:8px 6px">Code</th><th style="text-align:left">Subject</th><th style="text-align:center">Marks</th><th style="text-align:center">Grade</th></tr></thead>`;
     html += `<tbody>`;
@@ -849,6 +872,11 @@ function log(msg) {
   while (el.children.length > 50) {
     el.removeChild(el.lastChild);
   }
+}
+
+function quickFill(enrollment) {
+  document.getElementById("enrollInput").value = enrollment;
+  submitEnrollment();
 }
 
 document.getElementById("enrollInput").addEventListener("keydown", (e) => {
