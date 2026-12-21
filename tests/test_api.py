@@ -159,6 +159,12 @@ class TestGTUTrafficManagerAPI(unittest.TestCase):
             self.assertEqual(cache_get_after.status_code, 200)
             self.assertFalse(cache_get_after.json()["cached"])
 
+            # Verify cache stats were not double-counted (1 miss + 1 hit = 50.0%)
+            stats = client.get("/api/stats/").json()["cache"]
+            self.assertEqual(stats["cache_misses"], 1)
+            self.assertEqual(stats["cache_hits"], 1)
+            self.assertEqual(stats["hit_rate_percent"], 50.0)
+
     def test_invalid_enrollment_returns_422(self):
         with TestClient(app) as client:
             res = client.post("/api/result/", json={"enrollment": "INVALID"})

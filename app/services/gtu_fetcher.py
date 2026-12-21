@@ -207,10 +207,11 @@ def parse_html(html: str, enrollment: str) -> dict:
     return _parse_result(html, enrollment)
 
 
-def _mock_result(enrollment: str) -> dict:
-    """
-    Load mock result from data/students.json if available.
-    """
+_MOCK_STUDENTS_CACHE: dict[str, object] = {"mtime": None, "by_enrollment": {}}
+
+
+def _load_mock_students() -> dict[str, dict]:
+    """Load and index students.json in memory, refreshing only if the file changes."""
     import json
     from pathlib import Path
 
@@ -220,21 +221,37 @@ def _mock_result(enrollment: str) -> dict:
         raise GTUFetchError("Result dataset is currently unavailable.")
 
     try:
+        mtime = data_file.stat().st_mtime
+        if _MOCK_STUDENTS_CACHE["mtime"] == mtime and _MOCK_STUDENTS_CACHE["by_enrollment"]:
+            return _MOCK_STUDENTS_CACHE["by_enrollment"]  # type: ignore[return-value]
+
         with data_file.open("r", encoding="utf-8") as f:
             payload = json.load(f)
         students = payload.get("students", [])
+        indexed: dict[str, dict] = {}
+        for s in students:
+            s_eno = str(
+                s.get("enrollmentNo") or s.get("enrollment") or s.get("enrollment_no") or ""
+            ).strip().upper()
+            if s_eno:
+                indexed[s_eno] = s
+        _MOCK_STUDENTS_CACHE["mtime"] = mtime
+        _MOCK_STUDENTS_CACHE["by_enrollment"] = indexed
+        return indexed
+    except GTUFetchError:
+        raise
     except Exception as e:
         print(f"[FETCHER] Failed to read mock dataset: {e}")
         raise GTUFetchError("Failed to load result dataset.")
 
-    # Search for matching student
-    student = None
+
+def _mock_result(enrollment: str) -> dict:
+    """
+    Load mock result from data/students.json if available.
+    """
+    students_by_eno = _load_mock_students()
     target = enrollment.strip().upper()
-    for s in students:
-        s_eno = str(s.get("enrollmentNo") or s.get("enrollment") or s.get("enrollment_no") or "").strip().upper()
-        if s_eno == target:
-            student = s
-            break
+    student = students_by_eno.get(target)
 
     if not student:
         raise GTUFetchError(f"Enrollment {enrollment} not found in students.json database.")

@@ -470,6 +470,16 @@
 const BASE = "";  // same origin
 let pollTimer = null;
 let isFetchingStats = false;
+let isPollingStatus = false;
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 // ── Stats polling ──────────────────────────────────────────────────────────────
 
@@ -565,13 +575,13 @@ async function submitEnrollment() {
       const validationMsg = Array.isArray(data.detail)
         ? data.detail.map(err => err.msg || "Invalid input").join("; ")
         : (data.detail || "Invalid enrollment number.");
-      box.innerHTML = `<span class="tag tag-err">INVALID INPUT</span> ${validationMsg}`;
+      box.innerHTML = `<span class="tag tag-err">INVALID INPUT</span> ${escapeHtml(validationMsg)}`;
       log(`✗ Validation error: ${validationMsg}`);
       return;
     }
 
     if (resp.status === 404) {
-      box.innerHTML = `<span class="tag tag-err">NOT FOUND</span> ${data.detail || 'Enrollment not found.'}`;
+      box.innerHTML = `<span class="tag tag-err">NOT FOUND</span> ${escapeHtml(data.detail || 'Enrollment not found.')}`;
       log(`✗ Not found: ${enrollment}`);
       return;
     }
@@ -579,14 +589,14 @@ async function submitEnrollment() {
     if (resp.status === 429) {
       const errorMsg = data.detail?.error || data.error || "Too many requests";
       const retryAfter = data.detail?.retry_after_seconds || resp.headers.get("Retry-After") || 60;
-      box.innerHTML = `<span class="tag tag-err">RATE LIMITED</span> ${errorMsg} — retry in ${retryAfter}s`;
+      box.innerHTML = `<span class="tag tag-err">RATE LIMITED</span> ${escapeHtml(errorMsg)} — retry in ${escapeHtml(retryAfter)}s`;
       log(`✗ Rate limited: ${enrollment} (retry in ${retryAfter}s)`);
       return;
     }
 
     if (!resp.ok) {
       const errMsg = typeof data.detail === "string" ? data.detail : (data.detail?.error || `Request failed (${resp.status})`);
-      box.innerHTML = `<span class="tag tag-err">ERROR ${resp.status}</span> ${errMsg}`;
+      box.innerHTML = `<span class="tag tag-err">ERROR ${resp.status}</span> ${escapeHtml(errMsg)}`;
       log(`✗ Error ${resp.status}: ${errMsg}`);
       return;
     }
@@ -614,6 +624,8 @@ async function submitEnrollment() {
 }
 
 async function pollStatus(reqId, enrollment) {
+  if (isPollingStatus) return;
+  isPollingStatus = true;
   try {
     const resp = await fetch(`${BASE}/api/result/status/${reqId}`);
     if (!resp.ok) {
@@ -624,6 +636,7 @@ async function pollStatus(reqId, enrollment) {
 
     if (data.status === "completed") {
       clearInterval(pollTimer);
+      pollTimer = null;
       box.innerHTML = `<span class="tag tag-ok">QUEUE COMPLETED</span> Result loaded from queue.<br><br>${formatResult(data.result)}`;
       log(`⚡ Server queue hit: ${enrollment}`);
       return;
@@ -631,7 +644,8 @@ async function pollStatus(reqId, enrollment) {
 
     if (data.status === "failed") {
       clearInterval(pollTimer);
-      box.innerHTML = `<span class="tag tag-err">FAILED</span> ${data.error || 'Request processing failed.'}`;
+      pollTimer = null;
+      box.innerHTML = `<span class="tag tag-err">FAILED</span> ${escapeHtml(data.error || 'Request processing failed.')}`;
       log(`✗ Queue failed: ${enrollment}`);
       return;
     }
@@ -640,12 +654,15 @@ async function pollStatus(reqId, enrollment) {
     const statusText = data.status === "processing" ? "PROCESSING" : "QUEUED";
     const statusTagClass = data.status === "processing" ? "tag-ok" : "tag-q";
     
-    box.innerHTML = `<span class="tag ${statusTagClass}">${statusText}</span> Request <strong>${reqId}</strong> — position <strong>#${data.queue_position ?? '0'}</strong><br>Estimated wait: ~${data.estimated_wait_seconds ?? '0'}s`;
+    box.innerHTML = `<span class="tag ${statusTagClass}">${statusText}</span> Request <strong>${escapeHtml(reqId)}</strong> — position <strong>#${escapeHtml(data.queue_position ?? '0')}</strong><br>Estimated wait: ~${escapeHtml(data.estimated_wait_seconds ?? '0')}s`;
   } catch (e) {
     clearInterval(pollTimer);
+    pollTimer = null;
     const box = document.getElementById("resultBox");
-    box.innerHTML = `<span class="tag tag-err">POLL ERROR</span> ${e.message}`;
+    box.innerHTML = `<span class="tag tag-err">POLL ERROR</span> ${escapeHtml(e.message)}`;
     log(`✗ Poll error: ${e.message}`);
+  } finally {
+    isPollingStatus = false;
   }
 }
 
@@ -822,8 +839,24 @@ function waitForJsPDF() {
 function log(msg) {
   const now = new Date().toLocaleTimeString();
   const el = document.getElementById("log");
-  el.innerHTML = `<div class="log-line"><span>[${now}]</span> ${msg}</div>` + el.innerHTML;
+  const line = document.createElement("div");
+  line.className = "log-line";
+  const ts = document.createElement("span");
+  ts.textContent = `[${now}]`;
+  line.appendChild(ts);
+  line.appendChild(document.createTextNode(` ${msg}`));
+  el.prepend(line);
+  while (el.children.length > 50) {
+    el.removeChild(el.lastChild);
+  }
 }
+
+document.getElementById("enrollInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    submitEnrollment();
+  }
+});
 
 log("Dashboard loaded. Polling stats every 2s.");
 

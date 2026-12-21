@@ -51,8 +51,8 @@ class TTLCache:
         return False
 
     def exists(self, key: str) -> bool:
-        """Check if a non-expired key exists."""
-        return self.get(key) is not None
+        """Check if a non-expired key exists without skewing hit/miss stats."""
+        return self.get(key, count_stats=False) is not None
 
     def clear(self) -> int:
         """Clear all entries. Returns count removed."""

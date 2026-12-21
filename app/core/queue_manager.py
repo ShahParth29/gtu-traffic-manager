@@ -27,7 +27,6 @@ class QueuedRequest:
         self.created_at: float = time.time()
         self.started_at: Optional[float] = None
         self.completed_at: Optional[float] = None
-        self.future: asyncio.Future = asyncio.get_running_loop().create_future()
 
     def mark_processing(self):
         self.status = RequestStatus.PROCESSING
@@ -37,15 +36,11 @@ class QueuedRequest:
         self.status = RequestStatus.COMPLETED
         self.result = result
         self.completed_at = time.time()
-        if not self.future.done():
-            self.future.set_result(result)
 
     def mark_failed(self, error: str):
         self.status = RequestStatus.FAILED
         self.error = error
         self.completed_at = time.time()
-        if not self.future.done():
-            self.future.set_exception(Exception(error))
 
     def wait_time_seconds(self) -> float:
         end = self.completed_at or time.time()
@@ -80,6 +75,8 @@ class QueueManager:
 
     async def enqueue(self, enrollment: str, ip: str) -> QueuedRequest:
         """Add a request to the queue. Raises if queue is full."""
+        if not self._workers:
+            self.start_workers(settings.MAX_CONCURRENT_FETCHES)
         if self._queue.full():
             raise OverflowError(
                 f"Queue is full ({settings.MAX_QUEUE_SIZE} requests). Please try again later."
@@ -154,6 +151,9 @@ class QueueManager:
             self._queue = asyncio.Queue(maxsize=settings.MAX_QUEUE_SIZE)
             self._semaphore = asyncio.Semaphore(settings.MAX_CONCURRENT_FETCHES)
             self._loop = running_loop
+            self._workers = []
+        if self._workers:
+            return
         self._workers = [
             asyncio.create_task(self._worker_loop())
             for _ in range(num_workers)
