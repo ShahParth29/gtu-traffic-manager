@@ -1,19 +1,20 @@
-# Local Python environments
-.venv/
+# Virtual environments
 venv/
+.venv/
+env/
+
+# Python cache
 __pycache__/
 *.py[cod]
+*$py.class
+.pytest_cache/
 
-# Local configuration and secrets
+# Environment variables
 .env
-.env.*
-!.env.example
+.env.local
 
-# Generated reports and local artifacts
-*.pdf
-*.docx
-report_rendered/
-
-# Tooling and editor files
+# IDE / OS
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db

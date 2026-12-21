@@ -1,18 +1,17 @@
-import time
 import asyncio
+import time
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, JSONResponse
-from slowapi import _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
 
-from app.core.rate_limiter import limiter
 from app.core.cache import result_cache
-from app.core.queue_manager import queue_manager
-from app.routers import result, dashboard
 from app.core.config import settings
+from app.core.queue_manager import queue_manager
+from app.core.rate_limiter import get_client_ip, token_bucket
+from app.routers import dashboard, result
 
 
 # ── Startup / Shutdown ─────────────────────────────────────────────────────────
@@ -28,8 +27,13 @@ async def lifespan(app: FastAPI):
             await asyncio.sleep(300)
             evicted = result_cache.evict_expired()
             cleaned = queue_manager.cleanup_old_requests()
-            if evicted or cleaned:
-                print(f"[MAINTENANCE] evicted {evicted} cache entries, cleaned {cleaned} old requests")
+            stale_buckets = token_bucket.cleanup_stale_buckets()
+            if evicted or cleaned or stale_buckets:
+                print(
+                    f"[MAINTENANCE] evicted {evicted} cache entries, "
+                    f"cleaned {cleaned} old requests, "
+                    f"removed {stale_buckets} stale rate-limit buckets"
+                )
 
     cleanup_task = asyncio.create_task(_cleanup_loop())
 
@@ -43,6 +47,10 @@ async def lifespan(app: FastAPI):
     await queue_manager.stop_workers()
     print("[SHUTDOWN] Stopped queue workers")
     cleanup_task.cancel()
+    try:
+        await cleanup_task
+    except asyncio.CancelledError:
+        pass
     print("[SHUTDOWN] Server shutting down.")
 
 
@@ -58,30 +66,10 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# SlowAPI rate limiter integration
-app.state.limiter = limiter
-
-@app.exception_handler(RateLimitExceeded)
-async def custom_rate_limit_handler(request: Request, exc: RateLimitExceeded):
-    from app.core.rate_limiter import token_bucket
-    token_bucket.blocked_count += 1
-    client_ip = request.client.host if request.client else "127.0.0.1"
-    _ = token_bucket._buckets[client_ip]  # Initialize tracking for IP
-
-    return JSONResponse(
-        status_code=429,
-        content={
-            "detail": {
-                "error": f"Rate limit exceeded: {exc.detail}",
-                "retry_after_seconds": 60
-            }
-        }
-    )
-
-# CORS (allow frontend to call API)
+# CORS (allow configured origins to call API)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins_list(),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -94,10 +82,11 @@ async def log_requests(request: Request, call_next):
     start = time.time()
     response = await call_next(request)
     duration_ms = round((time.time() - start) * 1000, 1)
+    client_host = get_client_ip(request) if request.client else "unknown"
     print(
         f"{request.method} {request.url.path} "
         f"-> {response.status_code} ({duration_ms}ms) "
-        f"[{request.client.host}]"
+        f"[{client_host}]"
     )
     return response
 

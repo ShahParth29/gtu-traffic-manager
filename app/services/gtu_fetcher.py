@@ -122,7 +122,8 @@ async def _fetch_from_gtu(enrollment: str) -> dict:
             get_resp = await client.get(result_url)
             get_resp.raise_for_status()
         except httpx.HTTPError as e:
-            raise GTUFetchError(f"Could not reach GTU server: {e}")
+            print(f"[FETCHER] Could not reach GTU server: {e}")
+            raise GTUFetchError("Could not reach the GTU result server. Please try again later.")
 
         soup = BeautifulSoup(get_resp.text, "html.parser")
         payload = _build_payload(soup, enrollment)
@@ -132,7 +133,8 @@ async def _fetch_from_gtu(enrollment: str) -> dict:
             post_resp = await client.post(result_url, data=payload)
             post_resp.raise_for_status()
         except httpx.HTTPError as e:
-            raise GTUFetchError(f"GTU form submission failed: {e}")
+            print(f"[FETCHER] GTU form submission failed: {e}")
+            raise GTUFetchError("GTU result lookup failed due to an upstream error.")
 
         return _parse_result(post_resp.text, enrollment)
 
@@ -214,14 +216,16 @@ def _mock_result(enrollment: str) -> dict:
 
     data_file = Path(__file__).resolve().parents[2] / "data" / "students.json"
     if not data_file.exists():
-        raise GTUFetchError(f"Mock dataset not found at {data_file}")
+        print(f"[FETCHER] Mock dataset not found at {data_file}")
+        raise GTUFetchError("Result dataset is currently unavailable.")
 
     try:
         with data_file.open("r", encoding="utf-8") as f:
             payload = json.load(f)
         students = payload.get("students", [])
     except Exception as e:
-        raise GTUFetchError(f"Failed to read mock dataset: {e}")
+        print(f"[FETCHER] Failed to read mock dataset: {e}")
+        raise GTUFetchError("Failed to load result dataset.")
 
     # Search for matching student
     student = None

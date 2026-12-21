@@ -1,14 +1,25 @@
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, field_validator
+
 from app.core.cache import result_cache
-from app.core.rate_limiter import limiter
-from app.core.config import settings
+from app.core.queue_manager import RequestStatus, queue_manager
+from app.core.rate_limiter import get_client_ip, token_bucket
 
 router = APIRouter(prefix="/api", tags=["results"])
 
 
-# ── Request / Response models ──────────────────────────────────────────────────
+# ── Helpers ───────────────────────────────────────────────────────────────────
+
+def _validate_enrollment_value(raw: str) -> str:
+    value = raw.strip().upper()
+    # GTU enrollment numbers are typically 12 digits (accept 10–14 digits)
+    if not value.isdigit() or not (10 <= len(value) <= 14):
+        raise ValueError("Enrollment number must be 10–14 digits")
+    return value
+
+
+# ── Request / Response models ─────────────────────────────────────────────────
 
 class ResultRequest(BaseModel):
     enrollment: str
@@ -16,32 +27,30 @@ class ResultRequest(BaseModel):
     @field_validator("enrollment")
     @classmethod
     def validate_enrollment(cls, v: str) -> str:
-        v = v.strip().upper()
-        # GTU enrollment numbers are typically 12 digits
-        if not v.isdigit() or not (10 <= len(v) <= 14):
-            raise ValueError("Enrollment number must be 10–14 digits")
-        return v
+        return _validate_enrollment_value(v)
 
 
 # ── Result lookup ─────────────────────────────────────────────────────────────
 
 @router.post("/result/")
-@limiter.limit(f"{settings.RATE_LIMIT_PER_MINUTE}/minute")
 async def submit_result_request(request: Request, body: ResultRequest):
     """Check rate limit, check cache, and enqueue request on miss."""
-    client_ip = request.client.host if request.client else "127.0.0.1"
-    
-    from app.core.rate_limiter import token_bucket
-    from app.core.queue_manager import queue_manager
-    
-    # 1. Rate limiter (Token Bucket) check
-    if not token_bucket.is_allowed(client_ip):
-        raise HTTPException(
+    client_ip = get_client_ip(request)
+
+    # 1. Unified Token Bucket rate limit check
+    decision = token_bucket.check(client_ip)
+    if not decision.allowed:
+        return JSONResponse(
             status_code=429,
-            detail={
-                "error": "Rate limit exceeded (Token Bucket)",
-                "retry_after_seconds": 15
-            }
+            headers=decision.headers(),
+            content={
+                "detail": {
+                    "error": "Rate limit exceeded. Too many requests.",
+                    "limit": decision.limit,
+                    "window_seconds": decision.window_seconds,
+                    "retry_after_seconds": decision.retry_after_seconds,
+                }
+            },
         )
 
     enrollment = body.enrollment
@@ -49,23 +58,32 @@ async def submit_result_request(request: Request, body: ResultRequest):
     # 2. Cache check
     cached_result = result_cache.get(enrollment)
     if cached_result:
-        return JSONResponse({
-            "status": "cached",
-            "message": "Result fetched from cache.",
-            "enrollment": enrollment,
-            "result": cached_result,
-        })
+        return JSONResponse(
+            status_code=200,
+            headers=decision.headers(),
+            content={
+                "status": "cached",
+                "message": "Result fetched from cache.",
+                "enrollment": enrollment,
+                "result": cached_result,
+            },
+        )
 
     # 3. Queue request
     try:
         queued_request = await queue_manager.enqueue(enrollment, client_ip)
-        return JSONResponse({
-            "status": "queued",
-            "message": "Request queued successfully.",
-            "request_id": queued_request.request_id,
-            "queue_position": queue_manager.get_position(queued_request.request_id),
-            "estimated_wait_seconds": (queue_manager.get_position(queued_request.request_id) or 1) * 2,
-        })
+        position = queue_manager.get_position(queued_request.request_id)
+        return JSONResponse(
+            status_code=200,
+            headers=decision.headers(),
+            content={
+                "status": "queued",
+                "message": "Request queued successfully.",
+                "request_id": queued_request.request_id,
+                "queue_position": position,
+                "estimated_wait_seconds": (position or 1) * 2,
+            },
+        )
     except OverflowError as e:
         raise HTTPException(status_code=503, detail=str(e))
 
@@ -73,28 +91,71 @@ async def submit_result_request(request: Request, body: ResultRequest):
 @router.get("/result/status/{request_id}")
 async def get_queue_status(request_id: str):
     """Poll queue status of an active request."""
-    from app.core.queue_manager import queue_manager, RequestStatus
-    
-    req = queue_manager.get_request(request_id)
+    req = queue_manager.get_request(request_id.strip().upper())
     if not req:
         raise HTTPException(status_code=404, detail="Request ID not found.")
-        
+
     if req.status == RequestStatus.COMPLETED:
         return {
             "status": "completed",
-            "result": req.result
+            "result": req.result,
         }
-    elif req.status == RequestStatus.FAILED:
+    if req.status == RequestStatus.FAILED:
         return {
             "status": "failed",
-            "error": req.error
+            "error": req.error,
         }
-    else:
+
+    position = queue_manager.get_position(req.request_id)
+    return {
+        "status": req.status,  # queued or processing
+        "queue_position": position,
+        "estimated_wait_seconds": (position or 1) * 2,
+    }
+
+
+# ── Cache management ──────────────────────────────────────────────────────────
+
+@router.get("/cache/{enrollment}")
+async def check_cache(enrollment: str):
+    """Check whether a result for `enrollment` is currently cached."""
+    try:
+        normalized = _validate_enrollment_value(enrollment)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+
+    cached_result = result_cache.get(normalized)
+    if cached_result is None:
         return {
-            "status": req.status,  # queued or processing
-            "queue_position": queue_manager.get_position(request_id),
-            "estimated_wait_seconds": (queue_manager.get_position(request_id) or 1) * 2,
+            "enrollment": normalized,
+            "cached": False,
         }
+    return {
+        "enrollment": normalized,
+        "cached": True,
+        "result": cached_result,
+    }
+
+
+@router.delete("/cache/{enrollment}")
+async def clear_cache_entry(enrollment: str):
+    """Delete a cached result entry for `enrollment`."""
+    try:
+        normalized = _validate_enrollment_value(enrollment)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+
+    removed = result_cache.delete(normalized)
+    if not removed:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No cached entry found for enrollment {normalized}.",
+        )
+    return {
+        "enrollment": normalized,
+        "deleted": True,
+        "message": "Cache entry cleared.",
+    }
 
 
 def _normalize_grade(value: int | float) -> str:

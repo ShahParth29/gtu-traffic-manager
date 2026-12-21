@@ -27,7 +27,7 @@ class QueuedRequest:
         self.created_at: float = time.time()
         self.started_at: Optional[float] = None
         self.completed_at: Optional[float] = None
-        self.future: asyncio.Future = asyncio.get_event_loop().create_future()
+        self.future: asyncio.Future = asyncio.get_running_loop().create_future()
 
     def mark_processing(self):
         self.status = RequestStatus.PROCESSING
@@ -70,6 +70,7 @@ class QueueManager:
     """
 
     def __init__(self):
+        self._loop: Optional[asyncio.AbstractEventLoop] = None
         self._queue: asyncio.Queue = asyncio.Queue(maxsize=settings.MAX_QUEUE_SIZE)
         self._requests: dict[str, QueuedRequest] = {}   # request_id → QueuedRequest
         self._semaphore = asyncio.Semaphore(settings.MAX_CONCURRENT_FETCHES)
@@ -148,6 +149,11 @@ class QueueManager:
 
     def start_workers(self, num_workers: int):
         """Start background worker tasks."""
+        running_loop = asyncio.get_running_loop()
+        if self._loop is not running_loop:
+            self._queue = asyncio.Queue(maxsize=settings.MAX_QUEUE_SIZE)
+            self._semaphore = asyncio.Semaphore(settings.MAX_CONCURRENT_FETCHES)
+            self._loop = running_loop
         self._workers = [
             asyncio.create_task(self._worker_loop())
             for _ in range(num_workers)
